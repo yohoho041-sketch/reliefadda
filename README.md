@@ -1,11 +1,13 @@
 # ReliefAdda — CNC Relief Design Store
 
-Production-ready storefront for selling CNC relief design files (doors, jali, mandala,
-peacock, floral, temple, wall panels, dividers) with INR pricing.
+Storefront for selling CNC relief design files with INR pricing.
+
+> **Demo designs and demo packs have been removed.** The catalogue is empty
+> until Rahul's real designs are uploaded — only his real designs will be listed.
 Domain `reliefadda.in` to be attached later. No paid services required to run.
 
 **Stack:** Next.js 15 (App Router) + TypeScript + custom CSS (clay-relief theme),
-Turso/libSQL-ready data layer with built-in seed fallback.
+Turso/libSQL-ready data layer; catalogue currently empty (real designs pending).
 
 ## Run locally
 ```bash
@@ -14,23 +16,23 @@ cp .env.example .env.local   # optional — site runs with no env at all
 npm run dev                  # http://localhost:3000
 npm run build && npm start   # production
 ```
-Without Turso env vars the catalogue serves from `src/lib/data.ts` seed data.
+Without Turso env vars the catalogue serves from `src/lib/data.ts` (currently `products=[]`, `packs=[]`).
 Cart persists in `localStorage`. Checkout records a pending order via
 `POST /api/orders` (prices re-validated server-side) and offers WhatsApp
 order / copy-order. Set `NEXT_PUBLIC_WHATSAPP_NUMBER=91XXXXXXXXXX` to enable
 the direct WhatsApp button.
 
 ## Project map
-- `src/app/page.tsx` — hero, trust strip, catalog, packs (₹499/₹999/₹1,999)
+- `src/app/page.tsx` — hero, trust strip, catalog, packs (empty state until real designs added)
 - `src/components/Catalog.tsx` — category filter + search + sort
 - `src/app/products/[slug]/page.tsx` — product detail + Product JSON-LD
 - `src/app/cart/page.tsx` — cart, order form, WhatsApp checkout placeholder
 - `src/app/licence`, `src/app/faq` — licence & FAQ
 - `src/app/sitemap.ts`, `src/app/robots.ts`, metadata in `src/app/layout.tsx` — SEO
-- `src/lib/data.ts` — seed catalogue (10 designs, 3 packs) — edit prices here
-- `src/lib/db.ts` — Turso/libSQL layer, seed fallback when env absent
+- `src/lib/data.ts` — catalogue (currently empty; add Rahul's real designs/packs here)
+- `src/lib/db.ts` — Turso/libSQL layer, data.ts fallback when env absent
 - `src/components/ReliefArt.tsx` — SVG clay-style artwork (replace with real covers)
-- `schema.sql`, `seed.sql` — Turso schema + seed
+- `schema.sql` — Turso schema; `seed.sql` — empty (demo inserts removed)
 
 ## Launch checklist (exact steps)
 
@@ -48,13 +50,12 @@ Then in Muse's GitHub app installation, grant access to the `reliefadda` repo.
 2. Apply schema + seed:
    ```bash
    turso db shell reliefadda < schema.sql
-   turso db shell reliefadda < seed.sql
    ```
    (or paste both files into the dashboard SQL console)
 3. Get URL + token: `turso db show reliefadda --url` and `turso db tokens create reliefadda`.
 4. Set env vars (locally in `.env.local`, on Vercel in project settings):
    `TURSO_DATABASE_URL=libsql://...` and `TURSO_AUTH_TOKEN=...`
-   The site switches from seed data to Turso automatically. Never commit the token.
+   The site switches from data.ts to Turso automatically. Never commit the token.
 
 ### 3. Vercel (free Hobby tier)
 1. Import the GitHub repo at vercel.com/new (framework auto-detected: Next.js).
@@ -92,7 +93,7 @@ Then in Muse's GitHub app installation, grant access to the `reliefadda` repo.
 ## Admin (for now)
 Catalogue edits = edit `src/lib/data.ts` + `seed.sql`, or update Turso rows directly:
 ```sql
-UPDATE products SET price=399 WHERE slug='peacock-door-relief';
+UPDATE products SET price=<price> WHERE slug='<real-design-slug>';
 SELECT * FROM orders ORDER BY created_at DESC LIMIT 20;
 ```
 A password-protected `/admin` UI can be added once Turso + auth are connected.

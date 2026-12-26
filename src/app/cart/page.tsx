@@ -18,10 +18,10 @@ export default function CartPage(){
       const r=await fetch("/api/orders",{method:"POST",headers:{"Content-Type":"application/json"},
         body:JSON.stringify({name,phone,items,total})});
       const d=await r.json();
-      setMsg(r.ok?`Order ${d.id} recorded. ${d.stored?"":"(Demo mode — database not connected yet.) "}Now send it on WhatsApp to pay via UPI and get your download.`:`Error: ${d.error||"try again"}`);
+      setMsg(r.ok?`Order ${d.id} recorded. ${d.stored?"":"(Database not connected yet.) "}Now send it on WhatsApp to pay via UPI and get your download.`:`Error: ${d.error||"try again"}`);
     }catch{ setMsg("Network error — please order on WhatsApp instead."); }
   }
-  if(!items.length) return <div className="wrap section"><h1>Your cart is empty</h1><p className="muted">Browse designs and packs to get started.</p><Link className="btn" href="/#catalog">Browse Designs</Link></div>;
+  if(!items.length) return <div className="wrap section"><h1>Your cart is empty</h1><p className="muted">Real designs coming soon — uploading from our library.</p><Link className="btn" href="/#catalog">Browse Designs</Link></div>;
   return <div className="wrap section"><h1>Cart &amp; Checkout</h1>
     {items.map(i=><div key={i.id} className="cart-row"><div className="grow"><b>{i.name}</b><div className="muted small">{i.kind==="pack"?"Design pack":"Single design"} · {inr(i.price)}</div></div>
       <div className="qty"><button aria-label="Decrease" onClick={()=>setQty(i.id,i.qty-1)}>−</button> {i.qty} <button aria-label="Increase" onClick={()=>setQty(i.id,i.qty+1)}>+</button></div>

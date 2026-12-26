@@ -4,8 +4,8 @@ import { products, packs, type Product, type Pack } from "./data";
 /**
  * Turso / libSQL data layer.
  * - If TURSO_DATABASE_URL + TURSO_AUTH_TOKEN are set, reads come from Turso
- *   (tables created by schema.sql, filled by seed.sql).
- * - Otherwise the site runs on the built-in seed data in ./data.ts,
+ *   (tables created by schema.sql).
+ * - Otherwise the site runs on ./data.ts (currently empty — real designs not uploaded yet),
  *   so it works today with zero setup.
  */
 let client: Client | null = null;
