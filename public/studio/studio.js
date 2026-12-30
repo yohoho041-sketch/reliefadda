@@ -19,6 +19,8 @@ class ReliefStudio extends HTMLElement{
  <p id="status" role="status">Loading the example…</p>
  <div class="examples"><b>Try a design</b><button data-demo="0">Rosette</button><button data-demo="1">Fluted arch</button><button data-demo="2">Wave panel</button>${local&&this.hasAttribute('reference')?'<button id="ref">Original headboard</button>':''}</div>
  <div class="downloads"><button id="tif">Download 16-bit TIFF (default)</button><button id="stl">Download STL</button><button id="png">Preview PNG</button></div>
+ <p class="note">AI models: Depth Anything V2 Small / V3 Base (Apache-2.0). <a href="/studio/NOTICE.txt" target="_blank" rel="noopener">Model attribution &amp; licence</a></p>
+ <div id="bestconfirm" hidden><p><b>Best downloads ~413 MB once</b>, then caches it in this browser. On phones this needs ~1 GB free memory and may fail on low-RAM devices — Medium (50 MB) is safer there. Continue?</p><button id="bestyes">Download Best model</button> <button id="bestno">Use Medium instead</button></div>
  <p class="note">TIFF stores relative heights. Set the relief height in ArtCAM. STL uses millimetres and includes a rectangular base. Its mesh grid is capped by quality tier (Lite 256 / Medium 320 / Best 448 points on the long side) and the estimated file size is shown after generating. Browser mode runs on this device; your image is not uploaded. You keep rights in your source image — check the output before commercial carving.</p>
  </section>
  <aside>
@@ -44,7 +46,7 @@ class ReliefStudio extends HTMLElement{
  <p>Grayscale heightmap reads light pixels as raised. For a 16-bit TIFF use single-channel, uncompressed strips, black at zero. TIFF defaults preserve source samples. Other pictures are read at up to 2,048 pixels. Larger exports interpolate. Preview measurements are illustrative. Check dimensions, tooling and material in CAM.</p></details>
  ${local?'<p class="note">Local edition · V3 AI needs a one-time model download. Keep this window and the launcher running.</p>':''}`;
  const $=id=>root.getElementById(id),canvas=$('art'),marks=$('marks'),ctx=canvas.getContext('2d');
- let src,res,tab='relief',busy=false,worker,input,name='Relief',paths=[],pen=false,drag,tilt=.31,light=-1.96,frame;
+ let src,res,tab='relief',busy=false,bestOk=false,worker,input,name='Relief',paths=[],pen=false,drag,tilt=.31,light=-1.96,frame;
  const val=id=>Number($(id).value),mode=()=>$('mode').value;
  const options=()=>Object.assign(Object.fromEntries(['width','height','base','gain','smooth','sharp','groove','bg','size'].map(k=>[k,val(k)])),{mode:mode(),tier:$('tier').value,lineart:$('lineart').value,flatten:$('flatten').checked,mirror:$('mirror').checked,invert:$('invert').checked,flowers:$('flowers').checked,paths,lines:paths.length>0});
  function setBusy(v,title='Calculating relief…'){
@@ -113,7 +115,14 @@ class ReliefStudio extends HTMLElement{
  const o=options();setBusy(true);res=null;select('source');
  if(o.mode==='ai'&&!local){
   try{
-   if(o.tier==='best'&&!confirm('Best downloads the DA3 Base AI model (~413 MB) once, then caches it in this browser. Continue?')){setBusy(false);return}
+   if(o.tier==='best'&&!bestOk){
+    setBusy(false);$('bestconfirm').hidden=false;$('bestyes').disabled=false;$('bestno').disabled=false;
+    const ok=await new Promise(r=>{$('bestyes').onclick=()=>r(true);$('bestno').onclick=()=>r(false)});
+    $('bestconfirm').hidden=true;
+    if(!ok){$('tier').value='medium';o.tier='medium';changeMode()}
+    else bestOk=true;
+    setBusy(true);
+   }
    setBusy(true,'Starting AI depth…');
    const aw=new Worker('/studio/ai-worker.js',{type:'module'});
    aw.onmessage=({data:d})=>{

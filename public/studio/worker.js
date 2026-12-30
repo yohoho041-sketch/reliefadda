@@ -23,12 +23,17 @@ function tiff(buf){
  if(k!==a.length)throw Error('Incomplete TIFF.');
  return {w,h,a,map:true};
 }
-function encode({w,h,a}){
- const tags=[[256,4,w],[257,4,h],[258,3,16],[259,3,1],[262,3,1],[273,4,160],[277,3,1],[278,4,h],[279,4,2*w*h],[284,3,1],[339,3,1]];
- const b=new ArrayBuffer(160+2*a.length),v=new DataView(b);
+function encode({w,h,a},o={}){
+ // Resolution tags so CAM imports at physical size: DPI from panel width mm.
+ const dpi=o.width>0?w/(o.width/25.4):300,rat=Math.round(dpi*100);
+ const head=8+2+14*12+4+16; // header+IFD+2 rationals
+ const tags=[[256,4,w],[257,4,h],[258,3,16],[259,3,1],[262,3,1],[273,4,head],[277,3,1],[278,4,h],[279,4,2*w*h],[282,5,head-16],[283,5,head-8],[284,3,1],[296,3,2],[339,3,1]];
+ const b=new ArrayBuffer(head+2*a.length),v=new DataView(b);
  v.setUint16(0,0x4949,true);v.setUint16(2,42,true);v.setUint32(4,8,true);v.setUint16(8,tags.length,true);
  tags.forEach(([id,type,val],i)=>{let p=10+i*12;v.setUint16(p,id,true);v.setUint16(p+2,type,true);v.setUint32(p+4,1,true);v.setUint32(p+8,val,true)});
- for(let i=0;i<a.length;i++)v.setUint16(160+2*i,a[i],true);
+ v.setUint32(head-16,rat,true);v.setUint32(head-12,100,true);
+ v.setUint32(head-8,rat,true);v.setUint32(head-4,100,true);
+ for(let i=0;i<a.length;i++)v.setUint16(head+2*i,a[i],true);
  return b;
 }
 function resize(a,w,h,W,H){
@@ -256,7 +261,7 @@ onmessage=async({data:{cmd,file,o,dw,dh,depth,nearHigh}})=>{
   else if(cmd==='depth'){result=produceDepth(o,dw,dh,depth,nearHigh);show(result,'ready')}
   else if(cmd==='local'){result=tiff(file);show(result,'ready')}
   else if(cmd==='tif'||cmd==='stl'){
-   const bytes=cmd==='tif'?encode(result):stl(result,o);
+   const bytes=cmd==='tif'?encode(result,o):stl(result,o);
    postMessage({type:'export',ext:cmd,bytes},[bytes]);
   }
  }catch(e){postMessage({type:'error',message:e.message||'Unable to read this design.'})}
