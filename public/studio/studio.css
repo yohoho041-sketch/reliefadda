@@ -1,0 +1,57 @@
+:host{display:block;color:#211e19;font:14px/1.45 system-ui,sans-serif;max-width:1260px;margin:auto;padding:30px 0 54px;--gold:#895721;--line:#ded8cd}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+.mast,.row,.bar,.examples,.downloads,.tools,.checks,.tools label,#tabs{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.mast,.row,.bar,.tools{justify-content:space-between}
+.mast{margin-bottom:21px}
+small{font-weight:750;letter-spacing:.17em;color:var(--gold);font-size:10px}
+h1{font:normal clamp(32px,4vw,46px)/1.1 Georgia,serif;margin:5px 0}
+.badge{background:#e4eee3;color:#366349;border-radius:20px;padding:7px 14px;font-size:12px;font-weight:600}
+.desk{display:grid;grid-template-columns:minmax(0,1fr) 324px;gap:22px;align-items:start}
+section,aside,details,.more{min-width:0;background:white;border:1px solid var(--line);border-radius:16px;padding:18px}
+.bar{margin-bottom:14px}
+button,select,input{font:inherit;color:inherit;accent-color:var(--gold);min-width:0}
+button,select,input[type=number],input[type=text]{background:white;border:1px solid var(--line);border-radius:8px;padding:8px 11px;font-size:13px}
+button,summary,select,input[type=range],#drop{cursor:pointer}
+button{font-weight:600}
+button:hover:not(:disabled),.examples button:hover{background:#f6eee1;color:#724416}
+button:disabled{opacity:.5;cursor:wait}
+#tabs{background:#f4f1eb;border-radius:10px;padding:4px;gap:0}
+#tabs button,#fit,#reset{background:none;border:none;color:#675e51}
+#tabs .on,#draw.on{background:#28241e;color:white}
+.stage{display:grid;position:relative;overflow:auto;height:clamp(390px,50vh,610px);background:radial-gradient(ellipse at 48% 35%,#373935,#191b19);border-radius:10px;isolation:isolate}
+canvas{grid-area:1/1;place-self:center;touch-action:none;cursor:grab}
+#marks{pointer-events:none;cursor:crosshair}
+#waiting,#legend{position:absolute;left:50%;transform:translateX(-50%);color:white;background:#171712cf;border-radius:20px;padding:6px 12px;white-space:nowrap;pointer-events:none}
+#waiting{top:45%}
+#legend{bottom:12px;color:#ddd8ca;font-size:11px}
+.tools{margin-top:12px;justify-content:flex-start}
+.tools label{margin-left:auto}
+.tools input{width:96px}
+p{margin:10px 0;color:#60594f}
+.note,#status,.tools label,#drop span{font-size:12px;color:#756c60}
+.err{color:#a22917!important}
+.examples{margin:16px 0;border-top:1px solid var(--line);padding-top:16px;font-size:13px}
+.downloads button{flex:auto;padding:12px}
+#tif,#make{background:var(--gold);color:white;border:none}
+#make{width:100%;padding:13px;margin-top:6px}
+#make:hover,#tif:hover{background:#633c18}
+aside>label,.range,.dims label{display:block;font-size:13px;font-weight:600;margin-top:14px}
+select,input[type=number],input[type=text],.range input{display:block;width:100%;margin:5px 0}
+.range input{height:14px}
+output{float:right;color:var(--gold);font-variant-numeric:tabular-nums}
+#drop{padding:17px 6px;border:1px dashed #b89564;border-radius:10px;text-align:center;background:#fcf9f3;position:relative;overflow-wrap:anywhere}
+#drop span{display:block;font-weight:400;margin-top:4px}
+#drop input{position:absolute;inset:0;opacity:0;width:100%;cursor:pointer}
+#drop:focus-within{outline:2px solid var(--gold)}
+.dims{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}
+.checks{margin:14px 0;font-size:13px}
+details{margin-top:16px}
+.more{display:flex;align-items:center;justify-content:space-between;gap:20px;margin:0 0 22px;background:#28241e;border:2px solid var(--gold);color:#f7f1e6;padding:22px 24px;box-shadow:0 10px 28px #28241e26}
+.more b{display:block;font:normal 24px/1.2 Georgia,serif;color:white;margin:4px 0 6px}
+.more p{color:#ddd3c2;margin:0;max-width:760px}
+.more-tag{font-size:11px;font-weight:800;letter-spacing:.16em;color:#e5b96f}
+.more a{flex:none;background:var(--gold);color:white;text-decoration:none;font-weight:750;padding:14px 20px;border-radius:10px;white-space:nowrap}
+.more a:hover{background:#a86f2c}
+summary{font-weight:650;color:var(--gold)}
+@media(max-width:890px){.more{flex-direction:column;align-items:stretch}.more a{text-align:center}.desk{grid-template-columns:100%}.stage{height:360px}section,aside{padding:12px}.bar button,.tools button{padding:7px;font-size:12px}.tools label{margin-left:0}.mast{gap:4px}}
