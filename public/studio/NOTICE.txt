@@ -1,0 +1,20 @@
+Depth estimation models used by the image-to-relief tool, downloaded
+to your browser on first use and cached there. Your image is not uploaded.
+
+Depth Anything 3 (DA3-BASE) — Apache License 2.0
+Copyright 2025 ByteDance Ltd. and/or its affiliates.
+Authors: Haotong Lin, Sili Chen, Jun Hao Liew, Donny Y. Chen,
+Zhenyu Li, Guang Shi, Jiashi Feng, Bingyi Kang.
+Paper: Depth Anything 3: Recovering the Visual Space from Any Views
+(arXiv:2511.10647). Weights: depth-anything/DA3-BASE.
+ONNX export: onnx-community/depth-anything-v3-base.
+
+Depth Anything V2 Small — Apache License 2.0
+Copyright 2024 TikTok and The University of Hong Kong.
+Weights: depth-anything/Depth-Anything-V2-Small.
+ONNX export: onnx-community/depth-anything-v2-small.
+
+Transformers.js and ONNX Runtime Web — Apache License 2.0 / MIT,
+loaded from the jsDelivr CDN.
+
+Full Apache License 2.0 text: https://www.apache.org/licenses/LICENSE-2.0
